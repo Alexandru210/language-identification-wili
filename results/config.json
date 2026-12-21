@@ -1,0 +1,104 @@
+{
+  "CFG": {
+    "seed": 42,
+    "dataset_url": "https://zenodo.org/records/841984/files/wili-2018.zip?download=1",
+    "unicode_normalization": "NFC",
+    "min_char_freq": 3,
+    "max_len": 256,
+    "val_frac": 0.1,
+    "batch_size": 128,
+    "epochs": 15,
+    "weight_decay": 0.01,
+    "warmup_frac": 0.05,
+    "label_smoothing": 0.1,
+    "dropout": 0.1,
+    "grad_clip": 1.0,
+    "amp": true,
+    "crop_prob": 0.5,
+    "min_crop": 5,
+    "word_lengths": [
+      1,
+      2,
+      3,
+      5,
+      10,
+      20,
+      50
+    ],
+    "char_lengths": [
+      5,
+      10,
+      20,
+      50,
+      100,
+      200
+    ],
+    "short_max_per_lang": 40,
+    "test_sub_per_lang": 20,
+    "bench_n": 300,
+    "bench_repeats": 3,
+    "bench_threads": 1,
+    "onnx_opset": 17,
+    "ship_run": "small_aug"
+  },
+  "MODEL_SIZES": {
+    "tiny": {
+      "d_model": 64,
+      "n_layers": 2,
+      "n_heads": 2,
+      "d_ff": 256,
+      "lr": 0.001
+    },
+    "small": {
+      "d_model": 128,
+      "n_layers": 4,
+      "n_heads": 4,
+      "d_ff": 512,
+      "lr": 0.001
+    },
+    "base": {
+      "d_model": 256,
+      "n_layers": 6,
+      "n_heads": 8,
+      "d_ff": 1024,
+      "lr": 0.0005
+    }
+  },
+  "RUNS": {
+    "tiny_aug": [
+      "tiny",
+      true
+    ],
+    "small_aug": [
+      "small",
+      true
+    ],
+    "base_aug": [
+      "base",
+      true
+    ],
+    "small_noaug": [
+      "small",
+      false
+    ]
+  },
+  "FT_CFG": {
+    "dim": 16,
+    "minn": 1,
+    "maxn": 4,
+    "wordNgrams": 1,
+    "minCount": 3,
+    "bucket": 1000000,
+    "epoch": 25,
+    "lr": 0.5,
+    "loss": "softmax",
+    "seed": 42
+  },
+  "FT_QUANT_CFG": {
+    "cutoff": 100000,
+    "retrain": true,
+    "qnorm": true,
+    "dsub": 2
+  },
+  "QUICK": false
+}

@@ -1,0 +1,33 @@
+model,true,sentence,pred_all_235,pred_common_only
+Transformer-small (int8),ron,Acesta este un proiect de identificare a limbii.,lat,ron
+Transformer-small (int8),ron,Ma duc la magazin sa cumpar paine.,roh,ind
+Transformer-small (int8),ron,Mă duc la magazin să cumpăr pâine.,ron,ron
+Transformer-small (int8),eng,The weather is nice today and we are going to the park.,eng,eng
+Transformer-small (int8),eng,I would like to order a pizza please.,pol,pol
+Transformer-small (int8),deu,Der Hund läuft schnell über die Straße.,ksh,deu
+Transformer-small (int8),deu,"Ich habe heute keine Zeit, vielleicht morgen.",nld,nld
+Transformer-small (int8),spa,La vida es bella cuando estás con tus amigos.,cbk,por
+Transformer-small (int8),spa,¿Dónde está la estación de tren?,nci,spa
+Transformer-small (int8),fra,"Je voudrais un café, s'il vous plaît.",nrm,fra
+Transformer-small (int8),ita,Vorrei prenotare un tavolo per due persone.,ina,spa
+Transformer-small (int8),por,Eu gosto muito de ler livros à noite.,vec,ita
+Transformer-small (int8),rus,"Привет, как у тебя дела?",bul,bul
+Transformer-small (int8),nld,Ik woon al tien jaar in Amsterdam.,fry,nld
+Transformer-small (int8),tur,Bugün hava çok güzel.,gag,tur
+Transformer-small (int8),hun,Nagyon szeretem a magyar ételeket.,hun,hun
+Transformer-base (int8),ron,Acesta este un proiect de identificare a limbii.,ile,ron
+Transformer-base (int8),ron,Ma duc la magazin sa cumpar paine.,roh,spa
+Transformer-base (int8),ron,Mă duc la magazin să cumpăr pâine.,ron,ron
+Transformer-base (int8),eng,The weather is nice today and we are going to the park.,eng,eng
+Transformer-base (int8),eng,I would like to order a pizza please.,lad,pol
+Transformer-base (int8),deu,Der Hund läuft schnell über die Straße.,ksh,deu
+Transformer-base (int8),deu,"Ich habe heute keine Zeit, vielleicht morgen.",nds-nl,nld
+Transformer-base (int8),spa,La vida es bella cuando estás con tus amigos.,cbk,spa
+Transformer-base (int8),spa,¿Dónde está la estación de tren?,nci,spa
+Transformer-base (int8),fra,"Je voudrais un café, s'il vous plaît.",nrm,fra
+Transformer-base (int8),ita,Vorrei prenotare un tavolo per due persone.,ina,spa
+Transformer-base (int8),por,Eu gosto muito de ler livros à noite.,vec,ita
+Transformer-base (int8),rus,"Привет, как у тебя дела?",bul,bul
+Transformer-base (int8),nld,Ik woon al tien jaar in Amsterdam.,fry,nld
+Transformer-base (int8),tur,Bugün hava çok güzel.,gag,tur
+Transformer-base (int8),hun,Nagyon szeretem a magyar ételeket.,hun,hun

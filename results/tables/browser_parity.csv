@@ -1,0 +1,2 @@
+model,runtime,texts,token_ids_match,top1_match,max_abs_logit_diff,threshold,checked_on
+small_aug int8,onnxruntime-web 1.30.0 (wasm; 1 thread),13,13,13,0.0399,0.1,2026-12-15

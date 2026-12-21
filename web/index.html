@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Browser Language Identifier</title>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #fcfcfb; --surface: #ffffff; --border: #e4e3df;
+    --text: #0b0b0b; --text-2: #52514e; --muted: #8a8985;
+    --accent: #2a78d6; --bar-bg: #eeede9; --ok: #008300; --bad: #e34948;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #141413; --surface: #1a1a19; --border: #33332f;
+      --text: #f0efec; --text-2: #c3c2b7; --muted: #8f8e88;
+      --accent: #3987e5; --bar-bg: #2a2a27; --ok: #0ca30c; --bad: #e66767;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #141413; --surface: #1a1a19; --border: #33332f;
+    --text: #f0efec; --text-2: #c3c2b7; --muted: #8f8e88;
+    --accent: #3987e5; --bar-bg: #2a2a27; --ok: #0ca30c; --bad: #e66767;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 48px; }
+  h1 { font-size: 1.5rem; margin: 0 0 4px; }
+  .sub { color: var(--text-2); margin: 0 0 24px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+  textarea { width: 100%; min-height: 150px; resize: vertical; padding: 10px 12px; font: inherit;
+             color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 8px; }
+  textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+  button { font: inherit; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border);
+           background: var(--surface); color: var(--text); cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+  .chip { font-size: 0.85rem; }
+  .toggle { display: inline-flex; gap: 8px; align-items: center; cursor: pointer; }
+  .toggle input { width: 16px; height: 16px; accent-color: var(--accent); }
+  .status { color: var(--muted); font-size: 0.85rem; }
+  .pred { display: grid; grid-template-columns: minmax(120px, 34%) 1fr 56px; gap: 6px 10px; align-items: center; }
+  .pred .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pred .code { color: var(--muted); font-size: 0.8rem; margin-left: 4px; }
+  .bar { height: 10px; background: var(--bar-bg); border-radius: 0 4px 4px 0; overflow: hidden; }
+  .bar > span { display: block; height: 100%; background: var(--accent); border-radius: 0 4px 4px 0; }
+  .pct { text-align: right; font-variant-numeric: tabular-nums; color: var(--text-2); font-size: 0.9rem; }
+  .top1 .name { font-weight: 600; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0; font-size: 0.9rem; }
+  dt { color: var(--text-2); } dd { margin: 0; font-variant-numeric: tabular-nums; }
+  .ok { color: var(--ok); } .bad { color: var(--bad); }
+  h2 { font-size: 1rem; margin: 0 0 12px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Language identification in the browser</h1>
+  <p class="sub">A character-level Transformer trained on WiLI-2018 (235 languages), quantized to int8 and run locally with ONNX Runtime Web. Your text never leaves this page.</p>
+
+  <div class="card">
+    <label for="text" class="status">Type or paste text</label>
+    <textarea id="text" spellcheck="false">Râul Mureș izvorăște din Munții Hășmaș și străbate Transilvania de la est la vest, trecând prin orașele Târgu Mureș, Alba Iulia și Deva, înainte de a se vărsa în Tisa, pe teritoriul Ungariei. Valea sa a fost locuită încă din Antichitate.</textarea>
+    <div class="row" id="examples"></div>
+    <div class="row">
+      <label class="toggle"><input type="checkbox" id="common" checked> Common languages only <span class="status" id="commonCount"></span></label>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Top 5 predictions</h2>
+    <div id="preds" class="pred"></div>
+    <p class="status" id="status">Loading model…</p>
+  </div>
+
+  <div class="card">
+    <h2>Model</h2>
+    <dl id="info"></dl>
+    <div class="row">
+      <button id="parity">Run Python ↔ browser parity check</button>
+      <span class="status" id="parityOut"></span>
+    </div>
+  </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.30.0/dist/ort.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+true,predicted,true_code,pred_code,count
+Croatian,Bosnian,hrv,bos,165
+Indonesian,Malay,ind,msa,163
+Belarusian,Belarusian (Taraschkewiza),bel,be-tarask,160
+Doteli,Nepali (macrolanguage),dty,nep,151
+Serbo-Croatian,Bosnian,hbs,bos,138
+Croatian,Serbo-Croatian,hrv,hbs,138
+Serbo-Croatian,Croatian,hbs,hrv,134
+Bosnian,Croatian,bos,hrv,126
+Bokmål,Norwegian Nynorsk,nob,nno,125
+Chavacano,Spanish,cbk,spa,123
+Bosnian,Serbo-Croatian,bos,hbs,117
+Malay,Indonesian,msa,ind,93
+Banyumasan,Malay,map-bms,msa,83
+Scots,English,sco,eng,78
+Nepali (macrolanguage),Doteli,nep,dty,74
+Belarusian (Taraschkewiza),Belarusian,be-tarask,bel,73
+Norwegian Nynorsk,Bokmål,nno,nob,70
+Egyptian Arabic,Arabic,arz,ara,67
+Occitan,French,oci,fra,67
+Indonesian,Banyumasan,ind,map-bms,64
+Komi,Komi-Permyak,kom,koi,62
+Bokmål,Danish,nob,dan,61
+West Low German,Dutch,nds-nl,nld,57
+Spanish,Chavacano,spa,cbk,56
+Danish,Bokmål,dan,nob,53

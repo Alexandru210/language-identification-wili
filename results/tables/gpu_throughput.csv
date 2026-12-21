@@ -1,0 +1,5 @@
+run,gpu,paragraphs_per_s
+tiny_aug,Tesla T4,9691.02191859858
+small_aug,Tesla T4,3660.613741483867
+base_aug,Tesla T4,1213.2768844574496
+small_noaug,Tesla T4,3750.1272793202124

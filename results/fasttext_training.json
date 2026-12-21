@@ -1,0 +1,10 @@
+{
+  "lr_tried": [
+    0.5
+  ],
+  "lr_used": 0.5,
+  "threads": 10,
+  "cpu_count": 4,
+  "train_minutes": 1.626400065422058,
+  "quantize_minutes": 2.775777860482534
+}
